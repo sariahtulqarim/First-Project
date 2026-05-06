@@ -1,0 +1,25 @@
+import re
+from timeit import timeit
+from linear_search import linear_search
+
+# Read text file
+with open("On the rocks.txt", "r", encoding="utf-8") as file:
+    text = file.read()
+
+# Convert text to lowercase
+text = text.lower()
+
+# Split text into words only
+words = re.findall(r"[a-z]+", text)
+
+# Word to search
+target = "tiny"
+
+# Timing linear search
+total_time = timeit(
+    'linear_search(words, target)',
+    number=10000,
+    globals=globals()
+)
+
+print(f"Average time is {total_time / 10000 * 1000} milliseconds")
